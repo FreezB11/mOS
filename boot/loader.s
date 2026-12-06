@@ -17,6 +17,7 @@ section .text
 loader:
     mov esp, kernel_stack + KERNEL_STACK_SIZE
     mov eax, 0xCAFEBABE
+    ; prolly this should go here  lgdt [eax] but i dont what to do 
     call kmain
 
 .loop:
