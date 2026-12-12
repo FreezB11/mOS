@@ -1,8 +1,10 @@
 #include "klib/libc.h"
+#include "pic.h"
 #include "vga.h"
 #include "gdt.h"
+#include "idt.h"
 
-char* fb = (char *)0xB8000;
+// char* fb = (char *)0xB8000;
 /*
     Index	Offset	Name	            Address range	            Type	DPL
      0	    0x00	null descriptor			
@@ -16,24 +18,14 @@ void kmain(){
     char buf[18] = "welcom to kmain()";
     write(buf, 18);
 
-    struct gdtr my_gdtr = {
-        .limit = sizeof(my_gdt_entries) - 1,
-        .base = (uint32_t)my_gdt_entries
-    };
-    
-    load_gdt(&my_gdtr);
-    
-    load_gdt(&my_gdtr);
-    
-    // Reload data segments
-    asm volatile("mov $0x10, %%ax\n\t"
-                 "mov %%ax, %%ds\n\t"
-                 "mov %%ax, %%es\n\t"
-                 "mov %%ax, %%ss\n\t"
-                 : : : "ax");
-    
-    // Far jump to flush prefetch queue and update CS
-    asm volatile("ljmp $0x08, $1f\n\t"
-                 "1:\n\t" : : : "memory");   
-    
+    asm volatile("cli");
+    gdt_init();
+    idt_init(); 
+    pic_remap();
+    pic_clear_mask(1);
+    asm volatile("sti");
+
+    while(1){
+        asm volatile("hlt");
+    }
 }

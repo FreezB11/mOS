@@ -21,4 +21,6 @@ extern struct gdt_entry my_gdt_entries[3];
 
 void load_gdt(const struct gdtr *gdtr_ptr);
 
+void gdt_init(void);
+
 #endif
