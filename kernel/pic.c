@@ -13,10 +13,6 @@ static void io_wait(void) {
 }
 
 void pic_remap(void) {
-    // Save the existing interrupt masks.
-    uint8_t master_mask = inb(PIC1_DATA);
-    uint8_t slave_mask  = inb(PIC2_DATA);
-
     // Begin initialization sequence.
     outb(PIC1_COMMAND, 0x11);
     io_wait();
@@ -46,8 +42,8 @@ void pic_remap(void) {
     io_wait();
 
     // Restore original masks.
-    outb(PIC1_DATA, master_mask);
-    outb(PIC2_DATA, slave_mask);
+    outb(PIC1_DATA, 0xFF);
+    outb(PIC2_DATA, 0xFF);
 }
 
 void pic_send_eoi(uint8_t irq) {

@@ -10,6 +10,7 @@ extern char *fb;
 #define FB_LOW_BYTE_COMMAND  15
 
 void fb_move_cursor(unsigned short pos);
+void putc(char c);
 int write(char *buf, unsigned int len);
 
 #endif
