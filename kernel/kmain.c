@@ -25,6 +25,11 @@ void kmain(){
     pic_clear_mask(1);
     asm volatile("sti");
 
+    volatile int one = 1;
+    volatile int zero = 0;
+    volatile int x = one / zero;
+    (void)x;
+    
     while(1){
         asm volatile("hlt");
     }

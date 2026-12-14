@@ -21,3 +21,11 @@ void keyboard_handler_c(void){
 
     pic_send_eoi(1);
 }
+
+void divide_error_c(void){
+    write("Exception: divide by zero", 25);
+
+    while(1){
+        asm volatile("cli; hlt");
+    }
+}
